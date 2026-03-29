@@ -23,13 +23,10 @@ map("n", "<C-q>", "<CMD> q <CR>")
 map("n", "<C-y>", "<CMD> vsplit | terminal<CR>")
 
 -- Code editing
-map("n", "<A-k>", "<CMD> m-2 <CR>", { noremap = true, silent = true})	-- Move line up		Alt + Up
-map("n", "<A-j>", "<CMD> m+1 <CR>", { noremap = true, silent = true})	-- Move line down	Alt + Down
-map("n", "<C-d>", "viw", { noremap = true, silent = true })	-- Select word in cursor	Ctrl + d
+map("n", "<A-k>", "<CMD> m-2 <CR>", { noremap = true, silent = true }) -- Move line up		Alt + Up
+map("n", "<A-j>", "<CMD> m+1 <CR>", { noremap = true, silent = true }) -- Move line down	Alt + Down
+map("n", "<C-d>", "viw", { noremap = true, silent = true }) -- Select word in cursor	Ctrl + d
 
 -- Telescope
-map('n', '<A-f>', '<CMD> Telescope find_files <CR>', { noremap = true, silent = true })
-map('n', '<C-f>', '<CMD> Telescope live_grep <CR>', { noremap = true, silent = true })
-
--- Select coc.nvim highlighted suggestion
-vim.api.nvim_set_keymap("i", "<cr>", [[coc#pum#visible() ? coc#pum#confirm() : "\<C-g>u\<CR>\<c-r>=coc#on_enter()\<CR>"]], {silent = true, noremap = true, expr = true, replace_keycodes = false})
+map("n", "<A-f>", "<CMD> Telescope find_files <CR>", { noremap = true, silent = true })
+map("n", "<C-f>", "<CMD> Telescope live_grep <CR>", { noremap = true, silent = true })
