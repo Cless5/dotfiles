@@ -2,5 +2,5 @@
 
 picom &
 
-xrandr --output Virtual-1 --mode 1920x1080
-#feh --bg-fill /path/to/your/wallpaper
+xrandr --output eDP-1 --mode 1920x1080
+feh --bg-fill ~/.wallpaper/ign_mountains.png

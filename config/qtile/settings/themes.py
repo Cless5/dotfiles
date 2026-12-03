@@ -3,8 +3,8 @@ nord =  {
     "background":   "#2e3440",
     "background2":  "#434c5e",
     "foreground":   "#eceff4",
-    "primary":      "#81a1c1",
-    "secondary":     "#8fbcbb",
+    "primary":      "#d08770",
+    "secondary":     "#81a1c1",
     "red":          "#bf616a",
     "green":        "#a3be8c"
         }
@@ -72,4 +72,4 @@ tokyo_night = {
     "green":        "#73daca"   # Green
         }
 
-theme = tokyo_night
+theme = nord

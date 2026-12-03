@@ -4,7 +4,7 @@ from libqtile.widget import base
 from .themes import theme
 
 widget_defaults = dict(
-    font="Iosevka NF",  # Replace your font here
+    font="Iosevka NF",
     fontsize=13,
     padding=3,
     background=theme["background"],
@@ -19,7 +19,7 @@ def power_arrow(bg, fg) -> widget.TextBox:
             background=bg,
             foreground=fg,
             fontsize=55,
-            padding=-5
+            padding=1.5
             )
 
 _bar = bar.Bar(
@@ -40,21 +40,33 @@ _bar = bar.Bar(
                 this_current_screen_border=theme["foreground"],
             ),
             widget.Spacer(),
+            widget.Wlan(),
             widget.Systray(),
-            power_arrow(theme["background"], theme["primary"]),
+            power_arrow(theme["background"], theme["secondary"]),
             widget.Clock(
                 format="  %Y-%m-%d",
+                background=theme["secondary"],
+                foreground=theme["background"]
+                ),
+            power_arrow(theme["secondary"], theme["primary"]),
+            widget.Clock(
+                format="  %H:%M",
                 background=theme["primary"],
                 foreground=theme["background"]
                 ),
             power_arrow(theme["primary"], theme["secondary"]),
-            widget.Clock(
-                format="  %H:%M",
+            widget.Battery(
+                battery=1,
+                format="{char}{percent: 2.0%}",
+                charge_char="󰂄",
+                discharge_char="󰁹",
+                unknow_char="󰂑",
                 background=theme["secondary"],
                 foreground=theme["background"]
                 ),
             power_arrow(theme["secondary"], theme["primary"]),
             widget.Battery(
+                battery=0,
                 format="{char}{percent: 2.0%}",
                 charge_char="󰂄",
                 discharge_char="󰁹",

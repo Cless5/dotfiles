@@ -4,21 +4,29 @@ from libqtile.lazy import lazy
 mod = "mod4"
 terminal = "kitty"
 rofi = "rofi -show drun"
+dolphin = "dolphin"
+lockscreen = "i3lock -i /home/cless/.wallpaper/ign_mountains.png -t"
+
+audio = {
+        "volume_up": "wpctl set-volume 50 5%+",
+        "volume_down": "wpctl set-volume 50 5%-",
+        "volume_mute": "wpctl set-mute 50 toggle"
+        }
 
 keys = [
     # Layout windows
-    Key([mod], "Left", lazy.layout.left(), desc="Move focus to left"),
-    Key([mod], "Right", lazy.layout.right(), desc="Move focus to right"),
-    Key([mod], "Down", lazy.layout.down(), desc="Move focus down"),
-    Key([mod], "Up", lazy.layout.up(), desc="Move focus up"),
-    Key([mod, "shift"], "Left", lazy.layout.shuffle_left(), desc="Move window to the left"),
-    Key([mod, "shift"], "Right", lazy.layout.shuffle_right(), desc="Move window to the right"),
-    Key([mod, "shift"], "Down", lazy.layout.shuffle_down(), desc="Move window down"),
-    Key([mod, "shift"], "Up", lazy.layout.shuffle_up(), desc="Move window up"),
-    Key([mod, "control"], "Left", lazy.layout.grow_left(), desc="Grow window to the left"),
-    Key([mod, "control"], "Right", lazy.layout.grow_right(), desc="Grow window to the right"),
-    Key([mod, "control"], "Down", lazy.layout.grow_down(), desc="Grow window down"),
-    Key([mod, "control"], "Up", lazy.layout.grow_up(), desc="Grow window up"),
+    Key([mod], "h", lazy.layout.left(), desc="Move focus to left"),
+    Key([mod], "l", lazy.layout.right(), desc="Move focus to right"),
+    Key([mod], "j", lazy.layout.down(), desc="Move focus down"),
+    Key([mod], "k", lazy.layout.up(), desc="Move focus up"),
+    Key([mod, "shift"], "h", lazy.layout.shuffle_left(), desc="Move window to the left"),
+    Key([mod, "shift"], "l", lazy.layout.shuffle_right(), desc="Move window to the right"),
+    Key([mod, "shift"], "j", lazy.layout.shuffle_down(), desc="Move window down"),
+    Key([mod, "shift"], "k", lazy.layout.shuffle_up(), desc="Move window up"),
+    Key([mod, "control"], "h", lazy.layout.grow_left(), desc="Grow window to the left"),
+    Key([mod, "control"], "l", lazy.layout.grow_right(), desc="Grow window to the right"),
+    Key([mod, "control"], "j", lazy.layout.grow_down(), desc="Grow window down"),
+    Key([mod, "control"], "k", lazy.layout.grow_up(), desc="Grow window up"),
     
     Key([mod], "n", lazy.layout.normalize(), desc="Reset all window sizes"),
    
@@ -32,6 +40,13 @@ keys = [
     # Launchers
     Key([mod], "Return", lazy.spawn(terminal), desc="Launch terminal"),
     Key([mod], "r", lazy.spawn(rofi), desc = "Launch rofi"),
+    Key([mod], "e", lazy.spawn(dolphin), desc = "Launch file manager"),
+    Key([mod, "mod1"], "l", lazy.spawn(lockscreen), desc = "Lock screen"),
+
+    # Media
+    Key([], "XF86AudioLowerVolume", lazy.spawn(audio["volume_down"])),
+    Key([], "XF86AudioRaiseVolume", lazy.spawn(audio["volume_up"])),
+    Key([], "XF86AudioMute", lazy.spawn(audio["volume_mute"])),
 
     # Qtile
     Key([mod], "Tab", lazy.next_layout(), desc="Toggle between layouts"),
