@@ -12,9 +12,9 @@ dolphin = "dolphin"
 lockscreen = f"i3lock -i {HOME_DIR}/.wallpaper/ign_mountains.png -t"
 
 audio = {
-        "volume_up": "wpctl set-volume 50 5%+",
-        "volume_down": "wpctl set-volume 50 5%-",
-        "volume_mute": "wpctl set-mute 50 toggle"
+        "volume_up": f"wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+",
+        "volume_down": f"wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-",
+        "volume_mute": f"wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
         }
 
 keys = [
