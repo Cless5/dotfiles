@@ -1,5 +1,5 @@
 local function map(mode, key, rhs, opts)
-	local options = { silent = true } or opts
+	local options = opts or { silent = true }
 	vim.api.nvim_set_keymap(mode, key, rhs, options)
 end
 
