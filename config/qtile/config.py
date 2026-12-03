@@ -38,7 +38,7 @@ from settings.floating import mouse, floating_layout
 
 @hook.subscribe.startup_once
 def autostart():
-    subprocess.Popen(os.path.expanduser("/home/cless/.config/qtile/autostart.sh"))
+    subprocess.Popen(os.path.expanduser("~/.config/qtile/autostart.sh"))
 
 dgroups_key_binder = None
 dgroups_app_rules = []  # type: list

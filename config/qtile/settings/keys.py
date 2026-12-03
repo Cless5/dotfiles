@@ -1,11 +1,15 @@
+import os
+
 from libqtile.config import Key
 from libqtile.lazy import lazy
+
+HOME_DIR = os.path.expanduser("~")
 
 mod = "mod4"
 terminal = "kitty"
 rofi = "rofi -show drun"
 dolphin = "dolphin"
-lockscreen = "i3lock -i /home/cless/.wallpaper/ign_mountains.png -t"
+lockscreen = f"i3lock -i {HOME_DIR}/.wallpaper/ign_mountains.png -t"
 
 audio = {
         "volume_up": "wpctl set-volume 50 5%+",
