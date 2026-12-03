@@ -11,13 +11,6 @@ return {
 	},
 	{ "nvim-tree/nvim-web-devicons" },
 	{
-		"stevearc/oil.nvim",
-		---@module 'oil'
-		---@type oil.SetupOpts
-		opts = {},
-		lazy = false,
-	},
-	{
 		"nvim-lualine/lualine.nvim",
 		opts = {
 			options = {
