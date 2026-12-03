@@ -28,5 +28,5 @@ map("n", "<A-j>", "<CMD> m+1 <CR>", { noremap = true, silent = true }) -- Move l
 map("n", "<C-d>", "viw", { noremap = true, silent = true }) -- Select word in cursor	Ctrl + d
 
 -- Telescope
-map("n", "<A-f>", "<CMD> Telescope find_files <CR>", { noremap = true, silent = true })
+map("n", "<A-f>", "<CMD> Telescope find_files hidden=true <CR>", { noremap = true, silent = true })
 map("n", "<C-f>", "<CMD> Telescope live_grep <CR>", { noremap = true, silent = true })

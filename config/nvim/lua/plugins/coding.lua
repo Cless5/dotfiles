@@ -13,7 +13,16 @@ return {
 		"stevearc/oil.nvim",
 		---@module 'oil'
 		---@type oil.SetupOpts
-		opts = {},
+		opts = {
+			view_options = {
+				show_hidden = true,
+				is_hidden = function(name, bufnr)
+					local m = name:match("^%.")
+					return m ~= nil
+				end,
+				natural_order = "fast",
+			},
+		},
 		lazy = false,
 	},
 	{
