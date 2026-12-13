@@ -40,7 +40,10 @@ _bar = bar.Bar(
                 this_current_screen_border=theme["foreground"],
             ),
             widget.Spacer(),
-            widget.Wlan(),
+            widget.Wlan(
+                interface="wlp3s0",
+                format="{essid} {quality}"
+                ),
             widget.Systray(),
             power_arrow(theme["background"], theme["secondary"]),
             widget.Clock(
