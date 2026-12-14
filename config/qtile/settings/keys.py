@@ -12,9 +12,12 @@ dolphin = "dolphin"
 lockscreen = f"i3lock -i {HOME_DIR}/.wallpaper/ign_mountains.png -t"
 
 audio = {
-        "volume_up": f"wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+",
-        "volume_down": f"wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-",
-        "volume_mute": f"wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
+        "volume_up": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+",
+        "volume_down": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-",
+        "volume_mute": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+        "play_pause": "playerctl play-pause",
+        "play_next": "playectl next",
+        "play_prev": "playectl previous",
         }
 
 keys = [
@@ -51,6 +54,10 @@ keys = [
     Key([], "XF86AudioLowerVolume", lazy.spawn(audio["volume_down"])),
     Key([], "XF86AudioRaiseVolume", lazy.spawn(audio["volume_up"])),
     Key([], "XF86AudioMute", lazy.spawn(audio["volume_mute"])),
+    Key([], "XF86AudioPlay", lazy.spawn(audio["play_pause"])),
+    Key([], "XF86AudioNext", lazy.spawn(audio["play_next"])),
+    Key([], "XF86AudioPrev", lazy.spawn(audio["play_prev"])),
+    
 
     # Qtile
     Key([mod], "Tab", lazy.next_layout(), desc="Toggle between layouts"),
